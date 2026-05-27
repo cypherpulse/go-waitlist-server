@@ -1,0 +1,41 @@
+@baseUrl = http://localhost:8080
+
+### Health check
+GET {{baseUrl}}/health
+Accept: application/json
+
+### Add to waitlist (success)
+POST {{baseUrl}}/api/waitlist
+Content-Type: application/json
+
+{
+	"email": "user@example.com",
+	"useCase": "Buy crypto with Kenyan Shillings",
+	"frustration": "Very frustrated",
+	"extraInfo": "Optional free text",
+	"source": "web"
+}
+
+### Add to waitlist (duplicate email)
+POST {{baseUrl}}/api/waitlist
+Content-Type: application/json
+
+{
+	"email": "user@example.com",
+	"useCase": "Spend crypto as Kenyan Shillings",
+	"frustration": "Somewhat frustrated",
+	"extraInfo": "Second attempt",
+	"source": "web"
+}
+
+### Add to waitlist (invalid email)
+POST {{baseUrl}}/api/waitlist
+Content-Type: application/json
+
+{
+	"email": "not-an-email",
+	"useCase": "Both buying and spending",
+	"frustration": "Not really frustrated",
+	"extraInfo": "Invalid email example",
+	"source": "web"
+}
